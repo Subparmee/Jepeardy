@@ -1,0 +1,47 @@
+[gd_scene load_steps=3 format=3 uid="uid://bl5fqx64yawm5"]
+
+[ext_resource type="Texture2D" uid="uid://x4lu41wemcfa" path="res://Assets/Images/backdrop2.png" id="1_sihyr"]
+[ext_resource type="Script" uid="uid://bg4fdcxx33k6s" path="res://Assets/Scripts/board_controller.gd" id="2_gyldf"]
+
+[node name="GameCreator" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="."]
+modulate = Color(0.105882, 0.372549, 0.666667, 1)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_sihyr")
+
+[node name="Board Controller" type="Control" parent="."]
+layout_mode = 1
+anchor_right = 0.996
+anchor_bottom = 0.993
+offset_right = 7.67993
+offset_bottom = 7.55994
+script = ExtResource("2_gyldf")
+
+[node name="MarginContainer" type="MarginContainer" parent="Board Controller"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = 64.0
+offset_right = -128.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="Board Controller/MarginContainer"]
+layout_mode = 2
+
+[node name="Board" type="GridContainer" parent="Board Controller/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 6
