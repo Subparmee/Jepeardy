@@ -1,11 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://crogiyl4shjar"]
+[gd_scene load_steps=4 format=3 uid="uid://crogiyl4shjar"]
 
 [ext_resource type="Texture2D" uid="uid://x4lu41wemcfa" path="res://Assets/Images/backdrop2.png" id="1_158mb"]
-[ext_resource type="Script" uid="uid://ctals8elg4ts0" path="res://Scenes/menu.gd" id="1_jsrd8"]
+[ext_resource type="Script" uid="uid://ctals8elg4ts0" path="res://Assets/Scripts/menu.gd" id="1_jsrd8"]
 [ext_resource type="FontFile" uid="uid://dboy6eeu0h22c" path="res://Assets/fonts/AGENCYFB-BOLD.TTF" id="2_jsrd8"]
-[ext_resource type="Script" uid="uid://b8aqv0jnoetje" path="res://Assets/Scripts/select_level.gd" id="2_wwsa2"]
-[ext_resource type="Script" uid="uid://dcua8vt7x6n3s" path="res://Assets/Scripts/create_level.gd" id="3_jsrd8"]
-[ext_resource type="Script" uid="uid://dmuxyeiqgc6sc" path="res://Assets/Scripts/quit.gd" id="4_wbdvm"]
 
 [node name="Menu" type="Node2D"]
 script = ExtResource("1_jsrd8")
@@ -17,15 +14,11 @@ texture = ExtResource("1_158mb")
 
 [node name="MainScreen" type="Control" parent="."]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 0
 offset_left = 968.0
 offset_top = 548.0
 offset_right = 968.0
 offset_bottom = 548.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="CenterContainer" type="CenterContainer" parent="MainScreen"]
 layout_mode = 1
@@ -40,24 +33,22 @@ layout_mode = 2
 theme_override_constants/separation = 50
 alignment = 1
 
-[node name="Select Level" type="Button" parent="MainScreen/CenterContainer/VBoxContainer"]
+[node name="SelectLevel" type="Button" parent="MainScreen/CenterContainer/VBoxContainer"]
 custom_minimum_size = Vector2(350, 150)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_jsrd8")
 theme_override_font_sizes/font_size = 70
 action_mode = 0
 text = "Select Level"
-script = ExtResource("2_wwsa2")
 metadata/_edit_group_ = true
 
-[node name="Create Level" type="Button" parent="MainScreen/CenterContainer/VBoxContainer"]
+[node name="CreateLevel" type="Button" parent="MainScreen/CenterContainer/VBoxContainer"]
 custom_minimum_size = Vector2(350, 150)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_jsrd8")
 theme_override_font_sizes/font_size = 70
 action_mode = 0
 text = "Create Level"
-script = ExtResource("3_jsrd8")
 metadata/_edit_group_ = true
 
 [node name="Quit" type="Button" parent="MainScreen/CenterContainer/VBoxContainer"]
@@ -67,41 +58,8 @@ theme_override_fonts/font = ExtResource("2_jsrd8")
 theme_override_font_sizes/font_size = 70
 action_mode = 0
 text = "Quit"
-script = ExtResource("4_wbdvm")
 metadata/_edit_group_ = true
 
-[node name="LevelSelectScreen" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="MarginContainer" type="MarginContainer" parent="LevelSelectScreen"]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="VBoxContainer" type="VBoxContainer" parent="LevelSelectScreen/MarginContainer"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="LevelSelectScreen/MarginContainer/VBoxContainer"]
-layout_mode = 2
-
-[node name="GridContainer" type="GridContainer" parent="LevelSelectScreen/MarginContainer/VBoxContainer"]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="LevelSelectScreen/MarginContainer/VBoxContainer"]
-layout_mode = 2
-
-[node name="CreateButton" type="Button" parent="LevelSelectScreen/MarginContainer/VBoxContainer/HBoxContainer"]
-layout_mode = 2
-
-[node name="ImportButton" type="Button" parent="LevelSelectScreen/MarginContainer/VBoxContainer/HBoxContainer"]
-layout_mode = 2
-
-[node name="BackButton" type="Button" parent="LevelSelectScreen/MarginContainer/VBoxContainer/HBoxContainer"]
-layout_mode = 2
-
-[node name="FileDialog" type="FileDialog" parent="LevelSelectScreen/MarginContainer"]
-
+[connection signal="pressed" from="MainScreen/CenterContainer/VBoxContainer/SelectLevel" to="." method="_on_select_level_pressed"]
+[connection signal="pressed" from="MainScreen/CenterContainer/VBoxContainer/CreateLevel" to="." method="_on_create_level_pressed"]
 [connection signal="pressed" from="MainScreen/CenterContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

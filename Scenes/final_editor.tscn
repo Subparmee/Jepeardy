@@ -1,0 +1,88 @@
+[gd_scene load_steps=3 format=3 uid="uid://dv7jfj2flqf5s"]
+
+[ext_resource type="Script" uid="uid://y36mw03mqaf1" path="res://Assets/Scripts/final_editor.gd" id="1_58nbf"]
+[ext_resource type="Texture2D" uid="uid://x4lu41wemcfa" path="res://Assets/Images/backdrop2.png" id="2_qb5e5"]
+
+[node name="FinalEditor" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_58nbf")
+
+[node name="Background" type="TextureRect" parent="."]
+modulate = Color(0.105882, 0.372549, 0.666667, 1)
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_qb5e5")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.993
+offset_left = 512.0
+offset_right = -512.0
+offset_bottom = 7.55994
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="LocationLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(350, 50)
+layout_mode = 2
+text = "Final Jeopardy"
+horizontal_alignment = 1
+
+[node name="Topic" type="Label" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(350, 50)
+layout_mode = 2
+text = "Topic
+"
+horizontal_alignment = 1
+
+[node name="TopicInput" type="TextEdit" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(350, 150)
+layout_mode = 2
+
+[node name="QuestionLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(350, 50)
+layout_mode = 2
+text = "Question"
+horizontal_alignment = 1
+
+[node name="QuestionInput" type="TextEdit" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(350, 150)
+layout_mode = 2
+
+[node name="AnswerLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(350, 50)
+layout_mode = 2
+text = "Answer"
+horizontal_alignment = 1
+
+[node name="AnswerInput" type="TextEdit" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(350, 150)
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="."]
+offset_top = 992.0
+offset_right = 1920.0
+offset_bottom = 1048.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer2"]
+layout_mode = 2
+alignment = 1
+
+[node name="BackButton" type="Button" parent="MarginContainer2/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+text = "Save"

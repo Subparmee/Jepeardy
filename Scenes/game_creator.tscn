@@ -1,13 +1,22 @@
-[gd_scene load_steps=3 format=3 uid="uid://bl5fqx64yawm5"]
+[gd_scene load_steps=8 format=3 uid="uid://bl5fqx64yawm5"]
 
 [ext_resource type="Texture2D" uid="uid://x4lu41wemcfa" path="res://Assets/Images/backdrop2.png" id="1_sihyr"]
 [ext_resource type="Script" uid="uid://bg4fdcxx33k6s" path="res://Assets/Scripts/board_controller.gd" id="2_gyldf"]
+[ext_resource type="FontFile" uid="uid://d4b43l3tuxwhb" path="res://Assets/fonts/ARLRDBD.TTF" id="3_gyldf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vs11g"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ew0ey"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gb025"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_602j2"]
 
 [node name="GameCreator" type="Control"]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -32,16 +41,80 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 64.0
-offset_top = 64.0
-offset_right = -128.0
-offset_bottom = -48.0
+offset_top = 128.0
+offset_right = -63.9999
+offset_bottom = -120.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Title" type="Label" parent="Board Controller/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Board Controller/MarginContainer"]
 layout_mode = 2
 
-[node name="Board" type="GridContainer" parent="Board Controller/MarginContainer"]
+[node name="Board" type="GridContainer" parent="Board Controller/MarginContainer/VBoxContainer"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 800)
 layout_mode = 2
 columns = 6
+
+[node name="MarginContainer2" type="MarginContainer" parent="Board Controller"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 976.0
+offset_right = 0.00012207
+offset_bottom = -23.9999
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Board Controller/MarginContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="BackButton" type="Button" parent="Board Controller/MarginContainer2/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Save Game"
+
+[node name="MarginContainer3" type="MarginContainer" parent="Board Controller"]
+layout_mode = 0
+offset_left = 1600.0
+offset_top = 64.0
+offset_right = 1856.0
+offset_bottom = 128.0
+
+[node name="FinalJeopardyButton" type="Button" parent="Board Controller/MarginContainer3"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(1, 0.870588, 0.129412, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_gyldf")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("StyleBoxEmpty_vs11g")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ew0ey")
+text = "Final Jeopardy"
+
+[node name="MarginContainer4" type="MarginContainer" parent="Board Controller"]
+layout_mode = 2
+offset_left = 448.0
+offset_top = 56.0
+offset_right = 1408.0
+offset_bottom = 128.0
+
+[node name="Title" type="LineEdit" parent="Board Controller/MarginContainer4"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_gyldf")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/focus = SubResource("StyleBoxEmpty_gb025")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_602j2")
+placeholder_text = "Title"
+alignment = 1
+
+[connection signal="pressed" from="Board Controller/MarginContainer2/HBoxContainer/BackButton" to="Board Controller" method="_on_back_button_pressed"]
+[connection signal="pressed" from="Board Controller/MarginContainer3/FinalJeopardyButton" to="Board Controller" method="_on_final_jeopardy_button_pressed"]
+[connection signal="text_changed" from="Board Controller/MarginContainer4/Title" to="Board Controller" method="_on_title_text_changed"]

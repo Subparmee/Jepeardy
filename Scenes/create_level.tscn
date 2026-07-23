@@ -1,0 +1,58 @@
+[gd_scene load_steps=3 format=3 uid="uid://d4crhxxuspjnr"]
+
+[ext_resource type="Script" uid="uid://dcua8vt7x6n3s" path="res://Assets/Scripts/create_level.gd" id="1_irrov"]
+[ext_resource type="Texture2D" uid="uid://x4lu41wemcfa" path="res://Assets/Images/backdrop2.png" id="2_0fgec"]
+
+[node name="CreateLevel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_irrov")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+modulate = Color(0.443137, 0.788235, 0.807843, 1)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_0fgec")
+
+[node name="MarginContainer2" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = 640.0
+offset_top = 64.0
+offset_right = 1216.0
+offset_bottom = 896.0
+
+[node name="DraftList" type="VBoxContainer" parent="MarginContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 924.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="BackButton" type="Button" parent="MarginContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+text = "Back"
+
+[node name="CreateEmptyButton" type="Button" parent="MarginContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+text = "Create Empty"

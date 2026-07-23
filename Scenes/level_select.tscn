@@ -1,0 +1,55 @@
+[gd_scene load_steps=3 format=3 uid="uid://cqoplhnktd713"]
+
+[ext_resource type="Texture2D" uid="uid://x4lu41wemcfa" path="res://Assets/Images/backdrop2.png" id="1_1fiak"]
+[ext_resource type="Script" uid="uid://b16x5si7lbnj2" path="res://Assets/Scripts/level_select.gd" id="1_nkys2"]
+
+[node name="LevelSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nkys2")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+modulate = Color(0.443137, 0.788235, 0.807843, 1)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_1fiak")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 924.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="BackButton" type="Button" parent="MarginContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+text = "Back"
+
+[node name="MarginContainer2" type="MarginContainer" parent="."]
+offset_left = 640.0
+offset_top = 64.0
+offset_right = 1216.0
+offset_bottom = 896.0
+
+[node name="DraftList" type="VBoxContainer" parent="MarginContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ImportLevelButton" type="Button" parent="MarginContainer2/DraftList"]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
