@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.4", "GL Compatibility")
 [autoload]
 
 LevelDraft="*res://Assets/Scripts/level_draft.gd"
+GameInformation="*res://Assets/Scripts/game_information.gd"
 
 [display]
 

@@ -2,6 +2,7 @@
 extends Control
 
 const GAME_SCENE := "res://Scenes/game.tscn"
+const TEAM_MAKER_SCENE := "res://Scenes/team_maker.tscn"
 const MENU_SCENE := "res://Scenes/menu.tscn"
 
 @onready var draft_list: VBoxContainer = %DraftList
@@ -92,9 +93,9 @@ func open_level(path: String) -> void:
 	if not LevelDraft.load_draft(path):
 		push_warning("Could not load level: " + path)
 		return
-
+	GameInformation.reset_game()
 	var result := get_tree().change_scene_to_file(
-		GAME_SCENE
+		TEAM_MAKER_SCENE
 	)
 
 	if result != OK:

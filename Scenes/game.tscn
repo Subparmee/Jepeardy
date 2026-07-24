@@ -1,6 +1,14 @@
-[gd_scene load_steps=2 format=3 uid="uid://b0or4sntmhevs"]
+[gd_scene load_steps=7 format=3 uid="uid://b0or4sntmhevs"]
 
 [ext_resource type="Texture2D" uid="uid://x4lu41wemcfa" path="res://Assets/Images/backdrop2.png" id="1_ebmjs"]
+[ext_resource type="Script" uid="uid://b2hy1i4xtso1k" path="res://Assets/Scripts/game_board_controller.gd" id="2_wrm1d"]
+[ext_resource type="FontFile" uid="uid://d4b43l3tuxwhb" path="res://Assets/fonts/ARLRDBD.TTF" id="3_3dryh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wowpa"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i6g32"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v158k"]
 
 [node name="Game" type="Control"]
 layout_mode = 3
@@ -16,3 +24,77 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("1_ebmjs")
+
+[node name="GameBoardController" type="Control" parent="."]
+layout_mode = 1
+anchor_right = 0.996
+anchor_bottom = 0.993
+offset_right = 7.67993
+offset_bottom = 7.55994
+script = ExtResource("2_wrm1d")
+
+[node name="MarginContainer" type="MarginContainer" parent="GameBoardController"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = 128.0
+offset_right = -320.0
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameBoardController/MarginContainer"]
+layout_mode = 2
+
+[node name="Board" type="GridContainer" parent="GameBoardController/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 800)
+layout_mode = 2
+columns = 6
+
+[node name="MarginContainer3" type="MarginContainer" parent="GameBoardController"]
+layout_mode = 0
+offset_left = 1280.0
+offset_top = 64.0
+offset_right = 1664.0
+offset_bottom = 128.0
+
+[node name="FinalJeopardyButton" type="Button" parent="GameBoardController/MarginContainer3"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(1, 0.870588, 0.129412, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_3dryh")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("StyleBoxEmpty_wowpa")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_i6g32")
+text = "Final Jeopardy"
+
+[node name="MarginContainer4" type="MarginContainer" parent="GameBoardController"]
+layout_mode = 2
+offset_left = 320.0
+offset_top = 56.0
+offset_right = 1344.0
+offset_bottom = 128.0
+
+[node name="Title" type="Label" parent="GameBoardController/MarginContainer4"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_3dryh")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxEmpty_v158k")
+
+[node name="MarginContainer2" type="MarginContainer" parent="GameBoardController"]
+layout_mode = 0
+offset_left = 1632.0
+offset_top = 128.0
+offset_right = 1856.0
+offset_bottom = 1024.0
+
+[node name="TeamList" type="VBoxContainer" parent="GameBoardController/MarginContainer2"]
+unique_name_in_owner = true
+layout_mode = 2

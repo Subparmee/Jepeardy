@@ -41,6 +41,7 @@ layout_mode = 2
 text = "Back"
 
 [node name="MarginContainer2" type="MarginContainer" parent="."]
+layout_mode = 0
 offset_left = 640.0
 offset_top = 64.0
 offset_right = 1216.0
