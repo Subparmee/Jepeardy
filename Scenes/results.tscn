@@ -1,5 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://co2ofmdrgftgh"]
+[gd_scene load_steps=3 format=3 uid="uid://co2ofmdrgftgh"]
 
+[ext_resource type="Script" uid="uid://bffww7avq1eqe" path="res://Scenes/results.gd" id="1_3cjc3"]
 [ext_resource type="Texture2D" uid="uid://x4lu41wemcfa" path="res://Assets/Images/backdrop2.png" id="1_r1how"]
 
 [node name="Results" type="Control"]
@@ -9,9 +10,37 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_3cjc3")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 modulate = Color(0.105882, 0.372549, 0.666667, 1)
+layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("1_r1how")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="TeamList" type="VBoxContainer" parent="CenterContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1600.0
+offset_top = 896.0
+offset_right = -64.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackButton" type="Button" parent="MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2

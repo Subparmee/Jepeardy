@@ -4,6 +4,9 @@ extends Control
 const GAME_SCENE := "res://Scenes/game.tscn"
 const TEAM_MAKER_SCENE := "res://Scenes/team_maker.tscn"
 const MENU_SCENE := "res://Scenes/menu.tscn"
+const BOARD_FONT: Font = preload(
+	"res://Assets/fonts/AGENCYFB-BOLD.TTF"
+)
 
 @onready var draft_list: VBoxContainer = %DraftList
 
@@ -56,6 +59,14 @@ func create_level_button(path: String) -> void:
 	var level_button := Button.new()
 
 	level_button.text = LevelDraft.get_draft_name(path)
+	level_button.add_theme_font_size_override(
+		"font_size",
+		50
+	)
+	level_button.add_theme_font_override(
+		"font",
+		BOARD_FONT
+	)
 	level_button.tooltip_text = "Double-click to play"
 	level_button.custom_minimum_size = Vector2(0, 70)
 	level_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL

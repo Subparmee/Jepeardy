@@ -1,6 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://dlkn1kjar275c"]
+[gd_scene load_steps=4 format=3 uid="uid://dlkn1kjar275c"]
 
 [ext_resource type="Texture2D" uid="uid://x4lu41wemcfa" path="res://Assets/Images/backdrop2.png" id="1_7pd30"]
+[ext_resource type="Script" uid="uid://b1bsyycatnuab" path="res://Assets/Scripts/final_game.gd" id="1_ea162"]
+[ext_resource type="FontFile" uid="uid://dboy6eeu0h22c" path="res://Assets/fonts/AGENCYFB-BOLD.TTF" id="3_y6qef"]
 
 [node name="FinalGame" type="Control"]
 layout_mode = 3
@@ -9,14 +11,17 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ea162")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 modulate = Color(0.105882, 0.372549, 0.666667, 1)
+layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("1_7pd30")
 
 [node name="MarginContainer2" type="MarginContainer" parent="."]
+layout_mode = 0
 offset_left = 1632.0
 offset_top = 128.0
 offset_right = 1856.0
@@ -27,29 +32,52 @@ unique_name_in_owner = true
 layout_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 0
 offset_left = 128.0
 offset_top = 192.0
 offset_right = 1600.0
 offset_bottom = 896.0
 
-[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer"]
+[node name="Topic" type="RichTextLabel" parent="MarginContainer"]
+unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/default_color = Color(1, 0.870588, 0.129412, 1)
+theme_override_colors/font_selected_color = Color(1, 0.870588, 0.129412, 1)
+theme_override_fonts/normal_font = ExtResource("3_y6qef")
+theme_override_font_sizes/normal_font_size = 120
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="MarginContainer3" type="MarginContainer" parent="."]
+layout_mode = 0
 offset_left = 1344.0
 offset_top = 960.0
 offset_right = 1600.0
 offset_bottom = 1056.0
 
-[node name="RevealAnswerButton" type="Button" parent="MarginContainer3"]
+[node name="BetsButton" type="Button" parent="MarginContainer3"]
+unique_name_in_owner = true
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_y6qef")
+theme_override_font_sizes/font_size = 50
+text = "Place Bets"
 
 [node name="MarginContainer4" type="MarginContainer" parent="."]
+layout_mode = 0
 offset_left = 192.0
 offset_top = 64.0
 offset_right = 768.0
 offset_bottom = 128.0
 
 [node name="LocationLabel" type="Label" parent="MarginContainer4"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_y6qef")
+theme_override_font_sizes/font_size = 50
+
+[node name="BetsWindow" type="Window" parent="."]
+unique_name_in_owner = true
+visible = false
+
+[connection signal="pressed" from="MarginContainer3/BetsButton" to="." method="_on_bets_button_pressed"]

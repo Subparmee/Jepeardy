@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://bjwmxjtlisslb"]
+[gd_scene load_steps=4 format=3 uid="uid://bjwmxjtlisslb"]
 
 [ext_resource type="Texture2D" uid="uid://x4lu41wemcfa" path="res://Assets/Images/backdrop2.png" id="1_aghws"]
 [ext_resource type="Script" uid="uid://cjjwgbitwec21" path="res://Assets/Scripts/game_question.gd" id="1_uxe56"]
+[ext_resource type="FontFile" uid="uid://dboy6eeu0h22c" path="res://Assets/fonts/AGENCYFB-BOLD.TTF" id="3_avwg7"]
 
 [node name="GameQuestion" type="Control"]
 layout_mode = 3
@@ -20,6 +21,7 @@ offset_bottom = 40.0
 texture = ExtResource("1_aghws")
 
 [node name="MarginContainer2" type="MarginContainer" parent="."]
+layout_mode = 0
 offset_left = 1632.0
 offset_top = 128.0
 offset_right = 1856.0
@@ -39,6 +41,10 @@ offset_bottom = 896.0
 [node name="Question" type="RichTextLabel" parent="MarginContainer"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("3_avwg7")
+theme_override_font_sizes/normal_font_size = 80
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="MarginContainer3" type="MarginContainer" parent="."]
 layout_mode = 2
@@ -50,6 +56,9 @@ offset_bottom = 1056.0
 [node name="RevealAnswerButton" type="Button" parent="MarginContainer3"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_avwg7")
+theme_override_font_sizes/font_size = 50
+text = "Reveal Answer"
 
 [node name="MarginContainer4" type="MarginContainer" parent="."]
 layout_mode = 0

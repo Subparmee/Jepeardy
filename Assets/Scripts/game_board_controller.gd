@@ -354,9 +354,9 @@ func update_final_button() -> void:
 		LevelDraft.is_final_jeopardy_complete()
 	)
 
-	final_button.disabled = (
-		not board_finished or not final_complete
-	)
+	#final_button.disabled = (
+	#	not board_finished or not final_complete
+	#)
 	
 func preserve_final_button_appearance() -> void:
 	final_button.add_theme_stylebox_override(
@@ -376,7 +376,7 @@ func preserve_final_button_appearance() -> void:
 
 
 func _open_final_jeopardy() -> void:
-	if final_button.disabled:
-		return
+	#if final_button.disabled:
+	#	return
 
 	get_tree().change_scene_to_file(FINAL_SCENE)

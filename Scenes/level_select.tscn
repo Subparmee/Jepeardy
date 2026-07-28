@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://cqoplhnktd713"]
+[gd_scene load_steps=4 format=3 uid="uid://cqoplhnktd713"]
 
 [ext_resource type="Texture2D" uid="uid://x4lu41wemcfa" path="res://Assets/Images/backdrop2.png" id="1_1fiak"]
 [ext_resource type="Script" uid="uid://b16x5si7lbnj2" path="res://Assets/Scripts/level_select.gd" id="1_nkys2"]
+[ext_resource type="FontFile" uid="uid://dboy6eeu0h22c" path="res://Assets/fonts/AGENCYFB-BOLD.TTF" id="3_lx4vd"]
 
 [node name="LevelSelect" type="Control"]
 layout_mode = 3
@@ -38,6 +39,8 @@ alignment = 1
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_lx4vd")
+theme_override_font_sizes/font_size = 50
 text = "Back"
 
 [node name="MarginContainer2" type="MarginContainer" parent="."]
@@ -54,3 +57,6 @@ layout_mode = 2
 [node name="ImportLevelButton" type="Button" parent="MarginContainer2/DraftList"]
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_lx4vd")
+theme_override_font_sizes/font_size = 60
+text = "+ Import Level"
