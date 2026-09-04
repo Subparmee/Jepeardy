@@ -55,11 +55,14 @@ layout_mode = 2
 columns = 6
 
 [node name="MarginContainer3" type="MarginContainer" parent="GameBoardController"]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 offset_left = 1280.0
 offset_top = 64.0
-offset_right = 1664.0
-offset_bottom = 128.0
+offset_right = -256.0
+offset_bottom = -952.0
 
 [node name="FinalJeopardyButton" type="Button" parent="GameBoardController/MarginContainer3"]
 unique_name_in_owner = true
@@ -75,10 +78,12 @@ text = "Final Jeopardy"
 
 [node name="MarginContainer4" type="MarginContainer" parent="GameBoardController"]
 layout_mode = 2
+anchor_right = 1.0
+anchor_bottom = 1.0
 offset_left = 320.0
 offset_top = 56.0
-offset_right = 1344.0
-offset_bottom = 128.0
+offset_right = -576.0
+offset_bottom = -952.0
 
 [node name="Title" type="Label" parent="GameBoardController/MarginContainer4"]
 unique_name_in_owner = true
@@ -89,11 +94,14 @@ theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxEmpty_v158k")
 
 [node name="MarginContainer2" type="MarginContainer" parent="GameBoardController"]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 offset_left = 1632.0
 offset_top = 128.0
-offset_right = 1856.0
-offset_bottom = 1024.0
+offset_right = -63.9999
+offset_bottom = -55.9999
 
 [node name="TeamList" type="VBoxContainer" parent="GameBoardController/MarginContainer2"]
 unique_name_in_owner = true

@@ -1,5 +1,5 @@
 #menu.gd
-extends Node2D
+extends Control
 
 
 

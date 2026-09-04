@@ -4,7 +4,15 @@
 [ext_resource type="Script" uid="uid://ctals8elg4ts0" path="res://Assets/Scripts/menu.gd" id="1_jsrd8"]
 [ext_resource type="FontFile" uid="uid://dboy6eeu0h22c" path="res://Assets/fonts/AGENCYFB-BOLD.TTF" id="2_jsrd8"]
 
-[node name="Menu" type="Node2D"]
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1920.0
+offset_bottom = -1080.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_jsrd8")
 
 [node name="BackgroundSprite" type="Sprite2D" parent="."]
@@ -27,6 +35,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainScreen/CenterContainer"]
 layout_mode = 2
