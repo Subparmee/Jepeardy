@@ -50,8 +50,13 @@ func _ready() -> void:
 		category_name,
 		clue_value
 	]
+	question_display.add_theme_font_size_override("normal_font_size", 80)
 
 	question_display.text = current_question
+	print(current_question.length())
+	if current_question.length() > 400:
+		question_display.add_theme_font_size_override("normal_font_size", 60)
+		question_display.text = current_question
 	reveal_button.text = "Reveal Answer"
 
 	refresh_team_list()

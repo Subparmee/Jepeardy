@@ -63,6 +63,8 @@ offset_left = 1280.0
 offset_top = 64.0
 offset_right = -256.0
 offset_bottom = -952.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="FinalJeopardyButton" type="Button" parent="GameBoardController/MarginContainer3"]
 unique_name_in_owner = true
@@ -102,6 +104,8 @@ offset_left = 1632.0
 offset_top = 128.0
 offset_right = -63.9999
 offset_bottom = -55.9999
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="TeamList" type="VBoxContainer" parent="GameBoardController/MarginContainer2"]
 unique_name_in_owner = true
